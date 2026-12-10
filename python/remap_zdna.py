@@ -4,8 +4,12 @@
 # remap_zdna.py
 # Written by Linnéa Smeds using the help of generative AI
 # Date: November-2025
+# UPDATED DEC 2026 TO ACCOUNT FOR A BUG IN THE Z-DNA OUPTPUT
 # Description: Takes full genome output from ZDNA Hunter and converts the 
 # positions to chromsome coordinates. 
+# Note! By default, the bedgraph output says it is 0 based for the start and 1
+# based for the end, just like normal bedformat, but still it adds an extra base
+# in the end so the length gets incorrect when taking end-start.
 ################################################################################
 ##### Import libraries
 import argparse
@@ -68,7 +72,7 @@ def remap_zdna(fai_path, zdna_path, out_path):
                 continue
 
             gstart = int(fields[1])
-            gend   = int(fields[2])
+            gend   = int(fields[2])-1
             score  = fields[3]
 
             # Find chromosome via binary search

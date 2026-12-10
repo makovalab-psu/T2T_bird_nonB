@@ -23,9 +23,9 @@ mkdir -p gfa_annotation
 mkdir -p final_nonB
 
 # Run gfa and convert to bed
-#cat helpfiles/species_list.txt |tail -n1 |while read -r sp longname prefix
+cat helpfiles/species_list.txt |grep pigeon |while read -r sp longname prefix
 # The following was used for the shuffled genome
-cat helpfiles/shuffled_list.txt |while read -r sp longname prefix
+#cat helpfiles/shuffled_list.txt |while read -r sp longname prefix
 do
   echo "start gfa for $sp"
   echo '#!/bin/bash
@@ -109,7 +109,7 @@ awk -v OFS="\t" '($10<=8){split($13, parts, "/");
 
 # Place output in the directory ZDNAHunter
 module load python/3.11.2
-cat helpfiles/species_list.txt |grep -v zebra_finch |tail -n1 |while read -r sp longname prefix
+cat helpfiles/species_list.txt |grep pigeon |while read -r sp longname prefix
 do
   #python3 T2T_bird_nonB/python/remap_zdna.py -b ZDNAHunter/$longname.model1.bedgraph -f ref/$prefix.fa.fai -o final_nonB/$prefix.ZDNAm1.bed
   python3 T2T_bird_nonB/python/remap_zdna.py -b ZDNAHunter/$prefix.model2.bedgraph -f ref/$prefix.fa.fai -o final_nonB/$prefix.Z.bed
@@ -191,12 +191,12 @@ do
 done 
 
 # Start g4Discovery for all chromosome files 
-#cat helpfiles/species_list.txt |tail -n1 |while read -r sp longname prefix
-cat helpfiles/shuffled_list.txt |tail -n+2 |while read -r sp longname prefix
+cat helpfiles/species_list.txt |grep pigeon |while read -r sp longname prefix
+#cat helpfiles/shuffled_list.txt |while read -r sp longname prefix
 do
   echo "Start g4Discovery for $sp"
   mkdir -p g4discovery/$prefix
-  for file in $(ls ref/split_fasta/$prefix/*.fa.gz)
+  for file in $(ls ref/split_fasta/$prefix/SUPER*.fa.gz)
   do
     # If file is bigger than 30Mb, use 4 cores
     if [ $(awk -v fa=$file 'BEGIN{cmd="stat -c%s "fa; cmd | getline size; close(cmd); print size}') -gt 30000000 ]; then
