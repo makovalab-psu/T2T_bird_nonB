@@ -139,7 +139,7 @@ do
     if [ $sp == "golden_pheasant" ]; then
       grep -v "#" ref/${longname}_assembly_report.txt |cut -f1,3,4,5,7 |awk '{{new=$1}; if($5=="na"){old=$4}else{old=$5}; print old"\t"new}' >ref/$prefix.conversion-table.txt
     else
-      grep -v "#" ref/${longname}_assembly_report.txt |cut -f1,3,4,5,7 |awk '{if($3=="Chromosome"){new="chr"$2}else{new=$1}; if($5=="na"){old=$4}else{old=$5}; print old"\t"new}' >ref/$prefix.conversion-table.txt
+      grep -v "#" ref/${longname}_assembly_report.txt |cut -f1,2,3,4,5,7 |awk '{if($2=="assembled-molecule"){new="chr"$3}else{new=$1}; if($6=="na"){old=$5}else{old=$6}; print old"\t"new}' >ref/$prefix.conversion-table.txt
     fi
     # If a gff file exists, change chromosome names there too
     if [ -f ref/${longname}_genomic.gff ]; then
